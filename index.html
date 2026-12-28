@@ -204,7 +204,7 @@ footer{background:linear-gradient(135deg,#6e1414,#3a0a0a)}
 .a-ms{background:linear-gradient(135deg,#0099ff,#a033ff 60%,#ff5280)}
 nav .nm{color:#0084ff}
 </style>
-</head>
+<style>.slide.hasphoto{background-size:cover;background-position:center}.slide.hasphoto h2,.slide.hasphoto p,.slide.hasphoto .chip{position:relative;z-index:1;text-shadow:0 2px 8px #000;max-width:85%}.slide.hasphoto h2{background:rgba(0,0,0,.25);padding:7px;border-radius:8px}</style></head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -283,20 +283,32 @@ nav .nm{color:#0084ff}
 <script>
 /* ======================= EDIT YOUR SITE HERE ======================= */
 const SITE = {
-  name: "FIREKIRIN777 ONLINE GAMING",
-  whatsapp: "16087220838",          // number with country code, digits only. Empty = no WhatsApp button
-  facebook: "https://www.facebook.com/share/18ov1PsAZH/",
-  messenger: "",   // Empty = no Messenger button
-  instagram: "",         // Empty = no Instagram button
-  email: "rizwanshaikhe24@gmail.com",
-  tawk: "6b2ba880ecac7976e2a82255/default"             // live chat code from tawk.to, like "65f0abc123def/1hq9xyzab". Empty = no live chat button
+  "name": "FIREKIRIN777 ONLINE GAMING",
+  "whatsapp": "16087220838",
+  "facebook": "https://www.facebook.com/share/18ov1PsAZH/",
+  "messenger": "",
+  "instagram": "",
+  "email": "rizwanshaikhe24@gmail.com",
+  "tawk": "6b2ba880ecac7976e2a82255/default"
 };
 
 // The slides at the top. Change the words as you like.
 const OFFERS = [
-  {"title": "Welcome!", "text": "Pick a game from the list and get in touch", "chip": "Browse games"},
-  {"title": "27 games to choose from", "text": "Tap Get access on any game", "chip": "Get access"},
-  {"title": "We are here to help", "text": "Message us on WhatsApp, Facebook, email or live chat", "chip": "Contact us"}
+  {
+    "title": "Welcome!",
+    "text": "Pick a game from the list and get in touch",
+    "chip": "Browse games"
+  },
+  {
+    "title": "27 games to choose from",
+    "text": "Tap Get access on any game",
+    "chip": "Get access"
+  },
+  {
+    "title": "We are here to help",
+    "text": "Message us on WhatsApp, Facebook, email or live chat",
+    "chip": "Contact us"
+  }
 ];
 
 // Payment methods shown on the page (add "link" to make a card open a link, "detail" to show an ID or number). An empty list hides the section.
@@ -311,7 +323,35 @@ const PAY = [
   {"name": "Card", "link": "", "detail": ""}
 ];
 
-const GAMES = ["Fire Kirin", "Orion Stars", "Milky Way", "Game Vault", "Juwa", "Sollo777", "Juwa 2.0", "Ultra Panda", "Vblink", "Panda Master", "Big Winner", "Blue Dragon", "Vegas Sweeps", "Cash Frenzy", "High Stake", "VegasX", "Game Room", "Joker", "Vegas Roll", "Winstar", "Yolo 777", "Para Casino", "Mega Spin", "Loot Casino", "Cash Machine", "Casino Ignite", "E-Games"];
+const GAMES = [
+  "Fire Kirin",
+  "Orion Stars",
+  "Milky Way",
+  "Game Vault",
+  "Juwa",
+  "Sollo777",
+  "Juwa 2.0",
+  "Ultra Panda",
+  "Vblink",
+  "Panda Master",
+  "Big Winner",
+  "Blue Dragon",
+  "Vegas Sweeps",
+  "Cash Frenzy",
+  "High Stake",
+  "VegasX",
+  "Game Room",
+  "Joker",
+  "Vegas Roll",
+  "Winstar",
+  "Yolo 777",
+  "Para Casino",
+  "Mega Spin",
+  "Loot Casino",
+  "Cash Machine",
+  "Casino Ignite",
+  "E-Games"
+];
 /* =================================================================== */
 
 const PHOTOS={
@@ -392,6 +432,7 @@ function toast(m) { const t = document.createElement("div"); t.className = "toas
 /* ---- contact options ---- */
 let TAWK = (SITE.tawk || "").trim().replace(/^https?:\/\/embed\.tawk\.to\//i, "").replace(/\/+$/, "");
 if (!/^[a-z0-9]{10,40}(\/[a-z0-9]+)?$/i.test(TAWK)) TAWK = "";
+const EXTRA_CONTACTS = [];
 const CONTACTS = [];
 if (digits(SITE.whatsapp)) CONTACTS.push({ k: "whatsapp", label: "WhatsApp", icon: "wa", act: "a-wa", nav: "nw", href: g => "https://wa.me/" + digits(SITE.whatsapp) + "?text=" + encodeURIComponent(g ? "Hi, I want access to " + g : "Hi, I am interested in your games") });
 if (okUrl(SITE.facebook)) CONTACTS.push({ k: "facebook", label: "Facebook", icon: "fb", act: "a-fb", nav: "nf", href: () => SITE.facebook });
@@ -399,6 +440,7 @@ if (okUrl(SITE.messenger)) CONTACTS.push({ k: "messenger", label: "Messenger", i
 if (okUrl(SITE.instagram)) CONTACTS.push({ k: "instagram", label: "Instagram", icon: "ig", act: "a-ig", nav: "ni", href: () => SITE.instagram });
 if (SITE.email) CONTACTS.push({ k: "email", label: "Email", icon: "mail", act: "a-ml", nav: "ne", href: g => "mailto:" + SITE.email + (g ? "?subject=" + encodeURIComponent("Access request: " + g) : "") });
 if (TAWK) CONTACTS.push({ k: "chat", label: "Live chat", icon: "chat", act: "a-lc", nav: "nc", chat: true });
+EXTRA_CONTACTS.forEach((c,i) => CONTACTS.push({k:"extra"+i,label:c.label,icon:"chat",act:"a-extra"+i,nav:"n-extra"+i,href:()=>c.url}));
 
 function initTawk() {
   if (!TAWK) return;
@@ -443,7 +485,8 @@ $("nav").style.gridTemplateColumns = "repeat(" + Math.max(CONTACTS.length, 1) + 
 const track = $("track"), dots = $("dots");
 OFFERS.forEach((o, i) => {
   const d = document.createElement("div"); d.className = "slide s" + (i % 3 + 1);
-  const h = document.createElement("h2"); h.textContent = o.title; d.appendChild(h);
+  if (o.image) { d.classList.add("hasphoto"); const im = document.createElement("img"); im.src = o.image; im.alt = o.title || "Slider picture"; im.style.cssText = "width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:0"; d.style.position = "relative"; d.appendChild(im); }
+  const h = document.createElement("h2"); h.textContent = o.title; h.style.position = "relative"; h.style.zIndex = "1"; d.appendChild(h);
   if (o.text) { const p = document.createElement("p"); p.textContent = o.text; d.appendChild(p); }
   if (o.chip) { const c = document.createElement("span"); c.className = "chip"; c.textContent = o.chip; d.appendChild(c); }
   track.appendChild(d);
