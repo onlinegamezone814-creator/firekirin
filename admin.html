@@ -1,45 +1,511 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FireKirin Admin Panel</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin – FIREKIRIN777</title>
 <style>
-:root{font-family:Inter,system-ui,Arial,sans-serif;color:#eaf0ff;background:#0b1020}*{box-sizing:border-box}body{margin:0}.wrap{max-width:980px;margin:auto;padding:24px}.head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}.brand{font-size:22px;font-weight:850}.brand span{color:#8da8ff}.sub,.muted{color:#9eabc8;font-size:13px}.card{background:#141c31;border:1px solid #293552;border-radius:16px;padding:18px;margin:14px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab,button,.upload{border:0;border-radius:10px;padding:11px 15px;background:#273655;color:#fff;font-weight:700;cursor:pointer}.tab.active,button.primary{background:#637ff0}.tab.danger,button.danger{background:#9d354d}.tab:disabled,button:disabled{opacity:.4;cursor:not-allowed}input,textarea{width:100%;background:#0c1427;color:#fff;border:1px solid #344361;border-radius:9px;padding:11px;margin:6px 0 12px;font:inherit}label{display:block;font-size:13px;color:#c6d2ed;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.item{display:flex;align-items:center;gap:12px;border:1px solid #2c3b59;padding:10px;border-radius:12px;margin:8px 0}.item img{width:74px;height:54px;object-fit:cover;border-radius:8px}.item .grow{flex:1;min-width:0}.item b{display:block;overflow-wrap:anywhere}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hide{display:none!important}.notice{padding:12px;border-radius:10px;background:#172d3a;color:#b9f4dc;font-size:13px;line-height:1.5}.warn{background:#3a2a18;color:#ffdfab}.empty{color:#9eabc8;padding:12px;text-align:center}.small{font-size:12px;color:#9eabc8}.file{display:none}.item button{padding:8px 10px}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-</style></head><body><main class="wrap">
-<div class="head"><div><div class="brand">FIREKIRIN <span>ADMIN</span></div><div class="sub">Games · Slider pictures · Contact list</div></div><div class="sub" id="status">Website file not loaded</div></div>
-<div class="card" id="start"><h2>Start by opening your website HTML file</h2><p class="muted">Choose your current <b>firekirin2.html</b> file. This panel edits a copy and creates a new website HTML file when you press Download.</p><label class="upload" for="siteFile">Choose firekirin2.html</label><input class="file" id="siteFile" type="file" accept=".html,text/html"><div class="small" id="fileName"></div></div>
-<div id="app" class="hide">
-<div class="notice">Changes are prepared in a new HTML file. After downloading it, upload that file to your Vercel project and redeploy so every visitor sees the updates. No Supabase or database is used.</div>
-<div class="card"><div class="tabs"><button class="tab active" data-tab="games">Games</button><button class="tab" data-tab="slides">Slider Images</button><button class="tab" data-tab="contacts">Contact List</button></div></div>
-<section id="games" class="card"><div class="topline"><div><h2>Games</h2><div class="muted">Add or remove game names.</div></div><b id="gameCount"></b></div><div class="grid"><div><label>New game name</label><input id="gameName" placeholder="e.g. Fire Kirin 2"><button class="primary" id="addGame">Add game</button></div></div><div id="gameList"></div></section>
-<section id="slides" class="card hide"><h2>Slider Images</h2><p class="muted">Add a picture and optional heading/text. Images are embedded into the downloaded HTML file.</p><label>Choose picture</label><input id="slideFile" type="file" accept="image/*"><div class="grid"><div><label>Heading</label><input id="slideTitle" placeholder="Welcome!"></div><div><label>Short text</label><input id="slideText" placeholder="Choose your favourite game"></div><div><label>Button label (optional)</label><input id="slideChip" placeholder="Browse games"></div></div><button class="primary" id="addSlide">Add slider picture</button><div id="slideList"></div></section>
-<section id="contacts" class="card hide"><h2>Contact List</h2><p class="muted">Add a contact name and its WhatsApp number or full web link. Existing WhatsApp/Facebook/Instagram/email contacts are kept unless you remove them here.</p><div class="grid"><div><label>Contact name</label><input id="contactName" placeholder="Telegram"></div><div><label>Contact link</label><input id="contactUrl" placeholder="https://t.me/yourname"></div></div><button class="primary" id="addContact">Add contact</button><div id="contactList"></div>
-<hr style="border:0;border-top:1px solid #2c3b59;margin:22px 0">
-<h3>Tawk.to Live Chat</h3><p class="muted">Apne Tawk.to dashboard se Property ID / Widget ID copy karke yahan paste karein. Example: 65f0abc123def/1hq9xyzab. Sirf code paste karein, poora script nahi.</p>
-<label style="display:flex;align-items:center;gap:9px"><input id="tawkEnabled" type="checkbox" style="width:auto;margin:0"> Enable Live Chat on website</label>
-<label style="margin-top:14px">Tawk.to Property ID / Widget ID</label><input id="tawkCode" placeholder="PropertyID/WidgetID or PropertyID/default">
-<div class="small">Enable karne par website ke Contact List mein Live Chat button nazar aayega. Chat messages Tawk.to dashboard mein milenge.</div></section>
-<div class="card"><div class="topline"><div><b>Save website changes</b><div class="muted">Download your updated website HTML.</div></div><button class="primary" id="download">Download updated website</button></div><p class="small">Keep your original firekirin2.html as a backup.</p></div>
-</div></main>
+:root{--navy:#0b3fad;--blue:#1952df;--bg:#f4f7fc;--ink:#0f1b3d;--mute:#6b7694;--line:#e2e8f4;--bad:#dc2626;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.top{background:var(--navy);color:#fff;height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.top b{font-size:17px}.top b span{color:#7fb0ff}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{height:38px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;color:var(--mute);cursor:pointer}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 4px;font-size:16px}.card p.hint{margin:0 0 12px;color:var(--mute);font-size:13px;line-height:1.5}
+label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 4px}
+input[type=text],input[type=email],input[type=password],input[type=url]{width:100%;height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
+input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(25,82,223,.14)}
+.btn{height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(.95)}
+.btn.ghost{background:#eef2fb;color:var(--ink)}.btn.bad{background:#fee2e2;color:var(--bad)}
+.btn.sm{height:34px;padding:0 10px;font-size:13px}
+.row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;flex-wrap:wrap}
+.row.off{opacity:.55}
+.thumb{width:48px;height:48px;border-radius:12px;flex:none;object-fit:cover;background:linear-gradient(135deg,#6d28d9,#312e81);color:#fff;display:grid;place-items:center;font-weight:800;cursor:pointer;overflow:hidden;border:0;font-size:15px}
+.row .grow{flex:1;min-width:140px}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin:0;color:var(--ink)}
+.chk input{width:18px;height:18px}
+.add{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.add .grow{flex:1;min-width:160px}
+.banner{width:120px;height:60px;border-radius:10px;object-fit:cover;background:linear-gradient(120deg,#b45309,#f59e0b);flex:none}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;flex:1;min-width:240px}
+.og .full{grid-column:1/-1}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f1b3d;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;max-width:90vw}
+.toast.err{background:var(--bad)}
+.login{max-width:380px;margin:12vh auto;padding:0 16px}
+.muted{color:var(--mute);font-size:13px}
+select{height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;background:#fff;color:var(--ink)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.vbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.vbox b{display:block;font-size:26px;color:var(--navy)}.vbox span{font-size:12px;font-weight:700;color:var(--mute)}
+.vcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:14px}
+.vcols .card{margin:0}.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border:0}.kv b{color:var(--navy)}
+table.vt{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+.vt th{text-align:left;color:var(--mute);font-size:12px;padding:6px 8px;border-bottom:2px solid var(--line)}
+.vt td{padding:7px 8px;border-bottom:1px solid var(--line)}
+.slidepic{width:210px;height:118px;border-radius:10px;object-fit:contain;background:#0b1530;flex:none}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <div class="card">
+    <h3>Admin login</h3>
+    <p class="hint">FIREKIRIN777 control panel</p>
+    <label for="em">Email</label><input id="em" type="email" autocomplete="username">
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+    <p style="margin:14px 0 0"><button class="btn" id="go" style="width:100%">Log in</button></p>
+    <p class="muted" id="lerr" style="color:var(--bad)"></p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <div class="top"><b>FIREKIRIN<span>777</span> · Admin</b><button class="btn ghost sm" id="out">Log out</button></div>
+  <div class="wrap">
+    <div class="tabs">
+      <button data-t="games" class="on">Games</button>
+      <button data-t="offers">Slider pictures</button>
+      <button data-t="pay">Payment methods</button>
+      <button data-t="vis">Visitors</button>
+      <button data-t="contact">Contact links</button>
+    </div>
+
+    <section id="t-games">
+      <div class="card">
+        <h3>Add a game</h3>
+        <p class="hint">Icon is optional (square image works best). Games appear on the website in this order.</p>
+        <div class="add">
+          <div class="grow"><label>Game name</label><input id="gn" type="text" placeholder="e.g. Orion Stars"></div>
+          <button class="btn ghost" id="gpick">Choose icon</button>
+          <button class="btn" id="gadd">Add game</button>
+        </div>
+        <p class="muted" id="gfile"></p>
+      </div>
+      <p class="muted" id="gcount"></p>
+      <div id="gl"></div>
+    </section>
+
+    <section id="t-offers" hidden>
+      <div class="card">
+        <h3>Slider pictures</h3>
+        <p class="hint">These are the slides at the top of the website. Add as many pictures as you like: choose several at once. The whole picture is always shown, never cropped. Pictures that are wide (16:9, for example 1280 x 720) fill the slider best. Under each picture you can write a heading and some text, and it is shown on the picture. Leave the boxes empty to show the picture alone.</p>
+        <div class="add">
+          <button class="btn" id="oadd">+ Add pictures</button>
+          <button class="btn ghost" id="otext">+ Add a text-only slide</button>
+        </div>
+      </div>
+      <div id="ol"></div>
+    </section>
+
+
+
+    <section id="t-pay" hidden>
+      <div class="card">
+        <h3>Add a payment method</h3>
+        <p class="hint">The link and the number / ID are optional. A number / ID is shown under the name and copied when a visitor taps it. When you add a link, the method becomes a tap-to-open link on the website (it must start with https://). Icon is optional.</p>
+        <div class="add">
+          <div class="grow"><label>Name</label><input id="pn" type="text" placeholder="e.g. Cash App"></div>
+          <div class="grow"><label>Link</label><input id="pu" type="text" placeholder="https://..."></div>
+          <div class="grow"><label>Number / ID (optional)</label><input id="pd" type="text" placeholder="e.g. 3101106919"></div>
+        </div>
+        <div class="add" style="margin-top:10px">
+          <button class="btn ghost" id="ppick">Choose icon</button>
+          <button class="btn" id="padd">Add payment method</button>
+        </div>
+        <p class="muted" id="pfile"></p>
+      </div>
+      <div id="pl"></div>
+    </section>
+
+    <section id="t-vis" hidden>
+      <div class="card">
+        <h3>Visitors</h3>
+        <p class="hint">Anonymous statistics from your website. Nothing is ever deleted automatically: the totals below keep counting from the first visit. You cannot see names or phone numbers here. Your own visits are not counted once you have logged in to this panel on that browser. Location is only an estimate from the visitor's time zone.</p>
+        <div class="add">
+          <div><label>Period</label><select id="vp"><option value="-1" selected>All time (lifetime)</option><option value="0">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 365 days</option></select></div>
+          <button class="btn" id="vref">Refresh</button>
+        </div>
+      </div>
+      <p class="muted" id="vnote"></p>
+      <div id="vsum" class="vgrid"></div>
+      <div id="vcols" class="vcols"></div>
+      <div class="card"><h3>Recent activity</h3><div id="vrec" style="overflow-x:auto"></div></div>
+    </section>
+
+    <section id="t-contact" hidden>
+      <div class="card">
+        <h3>Website name</h3>
+        <label>Name shown on the website</label><input id="c-name" type="text" placeholder="FIREKIRIN777 ONLINE GAMING">
+      </div>
+      <div class="card">
+        <h3>Contact links</h3>
+        <p class="hint">These become the buttons on the website. Leave a box empty to hide that button.</p>
+        <label>WhatsApp number (country code, digits only)</label><input id="c-whatsapp" type="text" inputmode="numeric" placeholder="16087220838">
+        <label>Facebook link</label><input id="c-facebook" type="text" placeholder="https://facebook.com/...">
+        <label>Messenger link</label><input id="c-messenger" type="text" placeholder="https://m.me/...">
+        <label>Instagram link</label><input id="c-instagram" type="text" placeholder="https://instagram.com/...">
+        <label>Email</label><input id="c-email" type="text" placeholder="you@gmail.com">
+      </div>
+      <div class="card">
+        <h3>Live chat (tawk.to)</h3>
+        <p class="hint">Paste the code, the link, or the whole script from tawk.to (Administration, Chat Widget). It is cleaned up for you. Leave empty to hide the Live chat button.</p>
+        <label>tawk.to code</label><input id="c-tawk" type="text" placeholder="6b2ba880ecac7976e2a82255/default">
+        <p style="margin:16px 0 0"><button class="btn" id="csave">Save contact links</button></p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const $=id=>document.getElementById(id);let source='',games=[],slides=[],contacts=[],site={};
-// Keep the selected website and editor data in this browser using IndexedDB.
-const CACHE_DB='firekirin-admin-cache', CACHE_STORE='state';
-function cacheRequest(mode, action, value){return new Promise((resolve,reject)=>{const req=indexedDB.open(CACHE_DB,1);req.onupgradeneeded=()=>req.result.createObjectStore(CACHE_STORE);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,tx=db.transaction(CACHE_STORE,mode),store=tx.objectStore(CACHE_STORE),r=action==='get'?store.get('current'):store.put(value,'current');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);tx.oncomplete=()=>db.close();};});}
-async function saveCache(){if(!source)return;try{await cacheRequest('readwrite','put',{source,games,slides,contacts,site});}catch(e){console.warn('Could not save this browser copy',e);}}
-async function restoreCache(){try{const saved=await cacheRequest('readonly','get');if(!saved||!saved.source)return;source=saved.source;games=saved.games||getConst(source,'GAMES');slides=saved.slides||getConst(source,'OFFERS');site=saved.site||getSite(source);contacts=saved.contacts||[];$('tawkCode').value=site.tawk||'';$('tawkEnabled').checked=!!(site.tawk||'').trim();$('app').classList.remove('hide');$('start').classList.add('hide');$('status').textContent='Website restored from this browser';$('fileName').textContent='Your website file is saved in this browser. No need to choose it again.';draw();}catch(e){console.warn('Could not restore saved website',e);}}
-function getConst(src,name){const re=new RegExp('const\\s+'+name+'\\s*=\\s*(\\[[\\s\\S]*?\\]);');const m=src.match(re);if(!m)throw Error('Could not read '+name+' from the website file.');return JSON.parse(m[1]);}
-function getSite(src){const m=src.match(/const SITE = \{([\s\S]*?)\n\};/);if(!m)throw Error('Could not read SITE settings.');const out={};for(const key of ['name','whatsapp','facebook','messenger','instagram','email','tawk']){const x=m[1].match(new RegExp('(?:^|\\n)\\s*'+key+'\\s*:\\s*\"(.*?)\"'));out[key]=x?x[1]:'';}return out;}
-function setConst(src,name,value){const re=new RegExp('(const\\s+'+name+'\\s*=\\s*)\\[[\\s\\S]*?\\](;)');if(!re.test(src))throw Error('Could not update '+name+'.');return src.replace(re,(_,a,b)=>a+JSON.stringify(value,null,2)+b);}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function draw(){ saveCache(); $('gameCount').textContent=games.length+' games';$('gameList').innerHTML=games.map((g,i)=>`<div class="item"><div class="grow"><b>${esc(g)}</b></div><button class="danger" data-g="${i}">Delete</button></div>`).join('')||'<div class="empty">No games yet.</div>';document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{games.splice(+b.dataset.g,1);draw()});
-$('slideList').innerHTML=slides.map((s,i)=>`<div class="item"><img src="${s.image}" alt=""><div class="grow"><b>${esc(s.title||'Slider image')}</b><div class="small">${esc(s.text||'')}</div></div><button class="danger" data-s="${i}">Delete</button></div>`).join('')||'<div class="empty">No slider pictures added.</div>';document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{slides.splice(+b.dataset.s,1);draw()});
-$('contactList').innerHTML=contacts.map((c,i)=>`<div class="item"><div class="grow"><b>${esc(c.label)}</b><div class="small">${esc(c.url)}</div></div><button class="danger" data-c="${i}">Delete</button></div>`).join('')||'<div class="empty">No extra contacts added.</div>';document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{contacts.splice(+b.dataset.c,1);draw()});}
-$('siteFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{source=await f.text();games=getConst(source,'GAMES');slides=getConst(source,'OFFERS');site=getSite(source);$('tawkCode').value=site.tawk||'';$('tawkEnabled').checked=!!(site.tawk||'').trim();contacts=[];const m=source.match(/const EXTRA_CONTACTS = (\[[\s\S]*?\]);/);if(m)contacts=JSON.parse(m[1]);$('app').classList.remove('hide');$('start').classList.add('hide');$('status').textContent='Loaded: '+f.name;$('fileName').textContent=f.name+' loaded and saved in this browser';await saveCache();draw();}catch(err){alert(err.message);}};
-$('addGame').onclick=()=>{const v=$('gameName').value.trim();if(!v)return alert('Enter a game name.');if(games.some(x=>x.toLowerCase()===v.toLowerCase()))return alert('This game already exists.');games.push(v);$('gameName').value='';draw()};
-$('addSlide').onclick=()=>{const f=$('slideFile').files[0];if(!f)return alert('Choose a picture first.');const reader=new FileReader();reader.onload=()=>{slides.push({title:$('slideTitle').value.trim(),text:$('slideText').value.trim(),chip:$('slideChip').value.trim(),image:reader.result});$('slideFile').value='';$('slideTitle').value='';$('slideText').value='';$('slideChip').value='';draw()};reader.readAsDataURL(f)};
-$('addContact').onclick=()=>{const label=$('contactName').value.trim(),url=$('contactUrl').value.trim();if(!label||!url)return alert('Enter contact name and link.');if(!/^https?:\/\//i.test(url)&&!/^\+?[0-9]{7,18}$/.test(url))return alert('Use a full https:// link or a phone number with country code.');contacts.push({label,url:/^\+?[0-9]/.test(url)?'https://wa.me/'+url.replace(/\D/g,''):url});$('contactName').value='';$('contactUrl').value='';draw()};
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['games','slides','contacts'].forEach(id=>$(id).classList.toggle('hide',id!==b.dataset.tab))});
-$('download').onclick=async()=>{try{const code=$('tawkCode').value.trim().replace(/^https?:\/\/embed\.tawk\.to\//i,'').replace(/\/+$/,'');if($('tawkEnabled').checked&&!/^[a-z0-9]{10,40}(\/[a-z0-9]+)?$/i.test(code))return alert('Valid Tawk.to Property ID / Widget ID enter karein. Example: 65f0abc123def/default');site.tawk=$('tawkEnabled').checked?code:'';let out=source;out=setConst(out,'GAMES',games);out=setConst(out,'OFFERS',slides);out=out.replace(/const SITE = \{[\s\S]*?\n\};/,'const SITE = '+JSON.stringify(site,null,2)+';');if(!out.includes('const EXTRA_CONTACTS ='))out=out.replace('const CONTACTS = [];','const EXTRA_CONTACTS = [];\nconst CONTACTS = [];');out=out.replace(/const EXTRA_CONTACTS = \[[\s\S]*?\];/,'const EXTRA_CONTACTS = '+JSON.stringify(contacts,null,2)+';');if(!out.includes('EXTRA_CONTACTS.forEach'))out=out.replace('if (TAWK) CONTACTS.push({ k: "chat", label: "Live chat", icon: "chat", act: "a-lc", nav: "nc", chat: true });','if (TAWK) CONTACTS.push({ k: "chat", label: "Live chat", icon: "chat", act: "a-lc", nav: "nc", chat: true });\nEXTRA_CONTACTS.forEach((c,i) => CONTACTS.push({k:"extra"+i,label:c.label,icon:"chat",act:"a-extra"+i,nav:"n-extra"+i,href:()=>c.url}));');
-if(!out.includes('if (o.image)'))out=out.replace('const h = document.createElement("h2"); h.textContent = o.title; d.appendChild(h);','if (o.image) { d.classList.add("hasphoto"); const im = document.createElement("img"); im.src = o.image; im.alt = o.title || "Slider picture"; im.style.cssText = "width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:0"; d.style.position = "relative"; d.appendChild(im); }\n  const h = document.createElement("h2"); h.textContent = o.title; h.style.position = "relative"; h.style.zIndex = "1"; d.appendChild(h);');
-out=out.replace('</head>','<style>.slide.hasphoto{background-size:cover;background-position:center}.slide.hasphoto h2,.slide.hasphoto p,.slide.hasphoto .chip{position:relative;z-index:1;text-shadow:0 2px 8px #000;max-width:85%}.slide.hasphoto h2{background:rgba(0,0,0,.25);padding:7px;border-radius:8px}</style></head>');
-source=out;await saveCache();const blob=new Blob([out],{type:'text/html'}),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='firekirin2-updated.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);alert('Updated website downloaded. Upload firekirin2-updated.html to your Vercel project. Your admin panel will remember this file in this browser.');}catch(e){alert('Could not create file: '+e.message)}};
-restoreCache();
-</script></body></html>
+/* ===== PASTE YOUR SUPABASE DETAILS (Project Settings > API). Use the public "anon" key only. ===== */
+const SUPABASE_URL = "";
+const SUPABASE_KEY = "";
+/* ================================================================================================= */
+
+const $ = id => document.getElementById(id);
+const sb = window.supabase.createClient(SUPABASE_URL || "https://example.supabase.co", SUPABASE_KEY || "missing");
+
+function toast(m, err) {
+  const t = document.createElement("div"); t.className = "toast" + (err ? " err" : ""); t.textContent = m;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2800);
+}
+const fail = e => { console.error(e); toast((e && e.message) || "Something went wrong", true); };
+
+/* ---------- images are resized in the browser and saved inside the database ---------- */
+function pickFile() {
+  return new Promise(res => { const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.onchange = () => res(i.files[0] || null); i.click(); });
+}
+function toData(file, o) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      let sx = 0, sy = 0, sw = img.width, sh = img.height, cw, ch;
+      if (o.square) { const s = Math.min(sw, sh); sx = (sw - s) / 2; sy = (sh - s) / 2; sw = sh = s; cw = ch = o.size; }
+      else { cw = Math.min(o.size, sw); ch = Math.round(sh * cw / sw); }
+      const c = document.createElement("canvas"); c.width = cw; c.height = ch;
+      c.getContext("2d").drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch);
+      URL.revokeObjectURL(url); res(c.toDataURL(o.type, o.q));
+    };
+    img.onerror = () => rej(new Error("Could not read that image"));
+    img.src = url;
+  });
+}
+const iconData = f => toData(f, { square: true, size: 160, type: "image/webp", q: .9 });
+const bannerData = f => toData(f, { size: 900, type: "image/jpeg", q: .78 });
+
+/* ---------- login ---------- */
+async function login() {
+  $("lerr").textContent = "";
+  const { error } = await sb.auth.signInWithPassword({ email: $("em").value.trim(), password: $("pw").value });
+  if (error) $("lerr").textContent = error.message;
+}
+$("go").onclick = login;
+$("pw").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+$("out").onclick = () => sb.auth.signOut();
+function show(on) { $("login").hidden = on; $("app").hidden = !on; if (on) { try { localStorage.setItem("fk_admin", "1"); } catch (e) {} loadGames(); loadOffers(); loadPay(); loadContact(); } }
+sb.auth.onAuthStateChange((_e, s) => show(!!s));
+sb.auth.getSession().then(({ data }) => show(!!data.session));
+
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  ["games", "offers", "pay", "vis", "contact"].forEach(t => $("t-" + t).hidden = t !== b.dataset.t); if (b.dataset.t === "vis") loadVis();
+});
+
+/* ---------- shared helpers ---------- */
+async function update(table, id, patch) { const { error } = await sb.from(table).update(patch).eq("id", id); if (error) { fail(error); return false; } return true; }
+async function remove(table, id) { const { error } = await sb.from(table).delete().eq("id", id); if (error) { fail(error); return false; } return true; }
+async function move(arr, table, i, d) {
+  const j = i + d; if (j < 0 || j >= arr.length) return false;
+  [arr[i], arr[j]] = [arr[j], arr[i]];
+  const jobs = [];
+  arr.forEach((x, k) => { const s = (k + 1) * 10; if (x.sort !== s) { x.sort = s; jobs.push(sb.from(table).update({ sort: s }).eq("id", x.id)); } });
+  const rs = await Promise.all(jobs); const bad = rs.find(r => r.error);
+  if (bad) { fail(bad.error); return false; } return true;
+}
+function btn(label, cls, fn) { const b = document.createElement("button"); b.className = "btn sm " + (cls || "ghost"); b.textContent = label; b.onclick = fn; return b; }
+function initials(n) { return n.replace(/[^A-Za-z0-9 ]/g, "").split(" ").filter(Boolean).map(w => w[0]).join("").slice(0, 2).toUpperCase(); }
+function showHide(label, checked, fn) {
+  const l = document.createElement("label"); l.className = "chk"; const c = document.createElement("input"); c.type = "checkbox"; c.checked = checked;
+  c.onchange = () => fn(c.checked); l.append(c, label); return l;
+}
+
+/* ---------- games ---------- */
+let games = [], newIcon = null;
+async function loadGames() {
+  const { data, error } = await sb.from("fk_games").select("*").order("sort").order("id");
+  if (error) return fail(error); games = data; drawGames();
+}
+function drawGames() {
+  const box = $("gl"); box.innerHTML = ""; $("gcount").textContent = games.length + " games";
+  games.forEach((g, i) => {
+    const r = document.createElement("div"); r.className = "row" + (g.active ? "" : " off");
+    let th;
+    if (g.icon_url) { th = document.createElement("img"); th.src = g.icon_url; th.className = "thumb"; th.alt = ""; }
+    else { th = document.createElement("button"); th.className = "thumb"; th.textContent = initials(g.name); th.title = "Using the default icon. Click to upload your own."; }
+    th.onclick = async () => {
+      const f = await pickFile(); if (!f) return;
+      try { const d = await iconData(f); if (await update("fk_games", g.id, { icon_url: d })) { g.icon_url = d; drawGames(); toast("Icon updated"); } } catch (e) { fail(e); }
+    };
+    const name = document.createElement("input"); name.type = "text"; name.className = "grow"; name.value = g.name;
+    name.onchange = async () => { const v = name.value.trim(); if (!v) { name.value = g.name; return; } if (await update("fk_games", g.id, { name: v })) { g.name = v; toast("Saved"); } };
+    r.append(th, name,
+      showHide("Show", g.active, async v => { if (await update("fk_games", g.id, { active: v })) { g.active = v; r.classList.toggle("off", !v); } }),
+      btn("▲", "ghost", async () => { if (await move(games, "fk_games", i, -1)) drawGames(); }),
+      btn("▼", "ghost", async () => { if (await move(games, "fk_games", i, 1)) drawGames(); }));
+    if (g.icon_url) r.append(btn("Default icon", "ghost", async () => { if (await update("fk_games", g.id, { icon_url: null })) { g.icon_url = null; drawGames(); } }));
+    r.append(btn("Delete", "bad", async () => { if (confirm("Delete " + g.name + "?") && await remove("fk_games", g.id)) { games = games.filter(x => x.id !== g.id); drawGames(); } }));
+    box.appendChild(r);
+  });
+}
+$("gpick").onclick = async () => { const f = await pickFile(); if (!f) return; try { newIcon = await iconData(f); $("gfile").textContent = "Icon chosen: " + f.name; } catch (e) { fail(e); } };
+$("gadd").onclick = async () => {
+  const n = $("gn").value.trim(); if (!n) return toast("Enter a game name", true);
+  const sort = games.length ? Math.max(...games.map(g => g.sort)) + 10 : 10;
+  const { error } = await sb.from("fk_games").insert({ name: n, icon_url: newIcon, sort });
+  if (error) return fail(error);
+  $("gn").value = ""; $("gfile").textContent = ""; newIcon = null; toast("Game added"); loadGames();
+};
+
+/* ---------- slider pictures ---------- */
+let offers = [], usedFallback = false;
+const BUCKET = "fk";
+function pickMany() {
+  return new Promise(res => { const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.multiple = true; i.onchange = () => res([...i.files]); i.click(); });
+}
+function photoBlob(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const w = Math.min(1200, img.width), h = Math.round(img.height * w / img.width);
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url); c.toBlob(b => b ? res(b) : rej(new Error("Could not process " + file.name)), "image/jpeg", .82);
+    };
+    img.onerror = () => rej(new Error("Could not read " + file.name)); img.src = url;
+  });
+}
+const blobToData = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); });
+// Saves the picture in Supabase Storage (fast). If Storage is not set up yet, it is saved inside the database instead.
+async function savePhoto(file) {
+  const blob = await photoBlob(file);
+  const path = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + ".jpg";
+  const { error } = await sb.storage.from(BUCKET).upload(path, blob, { contentType: "image/jpeg", cacheControl: "31536000" });
+  if (!error) return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+  console.warn("Storage upload failed, saving inside the database instead", error);
+  usedFallback = true; return blobToData(blob);
+}
+const storagePath = url => { const m = (url || "").match(/\/storage\/v1\/object\/public\/slides\/(.+)$/); return m ? decodeURIComponent(m[1]) : null; };
+async function dropPhoto(url) { const p = storagePath(url); if (p) { try { await sb.storage.from(BUCKET).remove([p]); } catch (e) { console.warn(e); } } }
+
+async function loadOffers() {
+  const { data, error } = await sb.from("fk_slides").select("*").order("sort").order("id");
+  if (error) return fail(error); offers = data; drawOffers();
+}
+function field(label, val, cls) {
+  const w = document.createElement("div"); w.className = cls || ""; const l = document.createElement("label"); l.textContent = label;
+  const i = document.createElement("input"); i.type = "text"; i.value = val || ""; w.append(l, i); return [w, i];
+}
+function drawOffers() {
+  const box = $("ol"); box.innerHTML = "";
+  if (!offers.length) box.innerHTML = '<p class="muted">No slides yet. Press "+ Add pictures" above.</p>';
+  offers.forEach((o, i) => {
+    const r = document.createElement("div"); r.className = "row" + (o.active ? "" : " off");
+    const pic = document.createElement(o.image_url ? "img" : "div"); pic.className = "slidepic";
+    if (o.image_url) { pic.src = o.image_url; pic.alt = ""; } else { pic.style.cssText = "display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;background:linear-gradient(120deg,#b45309,#f59e0b)"; pic.textContent = "TEXT SLIDE"; }
+    const g = document.createElement("div"); g.className = "og";
+    const [w1, title] = field("Heading (optional)", o.title, "full"), [w2, sub] = field("Text about the picture (optional)", o.subtitle, "full"), [w3, chip] = field("Small button text (optional)", o.chip, "full");
+    g.append(w1, w2, w3);
+    const acts = document.createElement("div"); acts.className = "full"; acts.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px";
+    acts.append(
+      btn("Save text", "", async () => { const patch = { title: title.value, subtitle: sub.value, chip: chip.value }; if (await update("fk_slides", o.id, patch)) { Object.assign(o, patch); toast("Saved"); } }),
+      btn(o.image_url ? "Change picture" : "Add picture", "ghost", async () => {
+        const f = (await pickMany())[0]; if (!f) return;
+        try { toast("Uploading…"); usedFallback = false; const url = await savePhoto(f); const old = o.image_url; if (await update("fk_slides", o.id, { image_url: url })) { o.image_url = url; await dropPhoto(old); drawOffers(); toast("Picture updated"); } } catch (e) { fail(e); }
+      }));
+    if (o.image_url) acts.append(btn("Remove picture", "ghost", async () => { const old = o.image_url; if (await update("fk_slides", o.id, { image_url: null })) { o.image_url = null; await dropPhoto(old); drawOffers(); } }));
+    acts.append(
+      showHide("Show", o.active, async v => { if (await update("fk_slides", o.id, { active: v })) { o.active = v; r.classList.toggle("off", !v); } }),
+      btn("▲", "ghost", async () => { if (await move(offers, "fk_slides", i, -1)) drawOffers(); }),
+      btn("▼", "ghost", async () => { if (await move(offers, "fk_slides", i, 1)) drawOffers(); }),
+      btn("Delete", "bad", async () => { if (confirm("Delete this slide?") && await remove("fk_slides", o.id)) { await dropPhoto(o.image_url); offers = offers.filter(x => x.id !== o.id); drawOffers(); } }));
+    g.appendChild(acts); r.append(pic, g); box.appendChild(r);
+  });
+}
+$("oadd").onclick = async () => {
+  const files = await pickMany(); if (!files.length) return;
+  let sort = offers.length ? Math.max(...offers.map(o => o.sort)) : 0, ok = 0; usedFallback = false;
+  for (let k = 0; k < files.length; k++) {
+    toast("Uploading " + (k + 1) + " of " + files.length + "…");
+    try {
+      const url = await savePhoto(files[k]); sort += 10;
+      const { error } = await sb.from("fk_slides").insert({ title: "", subtitle: "", chip: "", image_url: url, sort }); if (error) throw error; ok++;
+    } catch (e) { fail(e); }
+  }
+  toast(ok + " picture(s) added" + (usedFallback ? ". Run firekirin-setup.sql in Supabase to make them load faster." : ""));
+  loadOffers();
+};
+$("otext").onclick = async () => {
+  const sort = offers.length ? Math.max(...offers.map(o => o.sort)) + 10 : 10;
+  const { error } = await sb.from("fk_slides").insert({ title: "New slide", subtitle: "", chip: "", sort });
+  if (error) return fail(error); loadOffers();
+};
+
+/* ---------- payment methods ---------- */
+let pays = [], newPayIcon = null;
+const okLink = v => v === "" || /^https?:\/\//i.test(v);
+async function loadPay() {
+  const { data, error } = await sb.from("fk_payments").select("*").order("sort").order("id");
+  if (error) { $("pl").innerHTML = '<p class="muted">The payments table is missing. Run firekirin-setup.sql in Supabase first, then refresh this page.</p>'; return; }
+  pays = data; drawPay();
+}
+function drawPay() {
+  const box = $("pl"); box.innerHTML = "";
+  if (!pays.length) box.innerHTML = '<p class="muted">No payment methods yet. Add one above.</p>';
+  const mk = (label, val, ph) => { const w = document.createElement("div"); w.style.flex = "1"; w.style.minWidth = "150px"; const l = document.createElement("label"); l.textContent = label; l.style.marginTop = "0"; const inp = document.createElement("input"); inp.type = "text"; inp.value = val || ""; inp.placeholder = ph || ""; inp.autocomplete = "off"; w.append(l, inp); return [w, inp]; };
+  pays.forEach((p, i) => {
+    const r = document.createElement("div"); r.className = "card" + (p.active ? "" : " off"); r.style.cssText = "display:grid;gap:10px;margin-bottom:10px" + (p.active ? "" : ";opacity:.6");
+    let th;
+    if (p.icon_url) { th = document.createElement("img"); th.src = p.icon_url; th.alt = ""; }
+    else { th = document.createElement("button"); th.type = "button"; th.textContent = initials(p.name); th.title = "Using the built-in badge. Click to upload your own icon."; }
+    th.className = "thumb";
+    th.onclick = async () => { const f = await pickFile(); if (!f) return; try { const d = await iconData(f); if (await update("fk_payments", p.id, { icon_url: d })) { p.icon_url = d; drawPay(); toast("Icon updated"); } } catch (e) { fail(e); } };
+    const [w1, name] = mk("Name", p.name), [w2, det] = mk("Number / ID (optional)", p.detail, "e.g. 3101106919"), [w3, link] = mk("Link (optional, must start with https://)", p.link, "https://...");
+    const head = document.createElement("div"); head.style.cssText = "display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap"; head.append(th, w1, w2);
+    const acts = document.createElement("div"); acts.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;align-items:center";
+    acts.append(
+      btn("Save changes", "", async () => {
+        const patch = { name: name.value.trim(), detail: det.value.trim(), link: link.value.trim() };
+        if (!patch.name) return toast("Enter a name", true);
+        if (!okLink(patch.link)) return toast("The link must start with https://", true);
+        if (await update("fk_payments", p.id, patch)) { Object.assign(p, patch); toast("Saved. The website shows it on the next page load."); }
+      }),
+      showHide("Show", p.active, async v => { if (await update("fk_payments", p.id, { active: v })) { p.active = v; r.style.opacity = v ? "" : ".6"; } }),
+      btn("▲", "ghost", async () => { if (await move(pays, "fk_payments", i, -1)) drawPay(); }),
+      btn("▼", "ghost", async () => { if (await move(pays, "fk_payments", i, 1)) drawPay(); }));
+    if (p.icon_url) acts.append(btn("Default icon", "ghost", async () => { if (await update("fk_payments", p.id, { icon_url: null })) { p.icon_url = null; drawPay(); } }));
+    acts.append(btn("Delete", "bad", async () => { if (confirm("Delete " + p.name + "?") && await remove("fk_payments", p.id)) { pays = pays.filter(x => x.id !== p.id); drawPay(); } }));
+    r.append(head, w3, acts); box.appendChild(r);
+  });
+}
+$("ppick").onclick = async () => { const f = await pickFile(); if (!f) return; try { newPayIcon = await iconData(f); $("pfile").textContent = "Icon chosen: " + f.name; } catch (e) { fail(e); } };
+$("padd").onclick = async () => {
+  const n = $("pn").value.trim(), l = $("pu").value.trim(), dt = $("pd").value.trim(); if (!n) return toast("Enter a name", true);
+  if (!okLink(l)) return toast("Link must start with https://", true);
+  const sort = pays.length ? Math.max(...pays.map(x => x.sort)) + 10 : 10;
+  const { error } = await sb.from("fk_payments").insert({ name: n, link: l, detail: dt, icon_url: newPayIcon, sort });
+  if (error) return fail(error);
+  $("pn").value = ""; $("pu").value = ""; $("pd").value = ""; $("pfile").textContent = ""; newPayIcon = null; toast("Added"); loadPay();
+};
+
+/* ---------- visitors ---------- */
+const EVL = { visit: "Opened the site", game_click: "Tapped a game", contact_click: "Tapped a contact button" };
+function tally(rows, f) { const m = {}; rows.forEach(r => { const k = f(r); if (k) m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); }
+function listCard(title, entries) {
+  const c = document.createElement("div"); c.className = "card"; const h = document.createElement("h3"); h.textContent = title; c.appendChild(h);
+  if (!entries.length) { const p = document.createElement("p"); p.className = "muted"; p.textContent = "No data yet"; c.appendChild(p); }
+  entries.slice(0, 8).forEach(([k, n]) => { const d = document.createElement("div"); d.className = "kv"; const s = document.createElement("span"); s.textContent = k; const b = document.createElement("b"); b.textContent = n; d.append(s, b); c.appendChild(d); });
+  return c;
+}
+function statsFromRows(rows) {
+  const visits = rows.filter(r => r.event === "visit");
+  const top = (list, f) => tally(list, f).slice(0, 8).map(([label, n]) => ({ label, n }));
+  return {
+    visits: visits.length, unique: new Set(visits.map(r => r.visitor)).size,
+    game_taps: rows.filter(r => r.event === "game_click").length, contact_taps: rows.filter(r => r.event === "contact_click").length,
+    first: rows.length ? rows[rows.length - 1].created_at : null,
+    games: top(rows.filter(r => r.event === "game_click"), r => r.detail), contacts: top(rows.filter(r => r.event === "contact_click"), r => r.detail),
+    sources: top(visits, r => r.source), devices: top(visits, r => r.device), zones: top(visits, r => r.tz)
+  };
+}
+async function loadVis() {
+  const days = Number($("vp").value); // -1 = all time, 0 = today
+  const since = days < 0 ? null : new Date(days === 0 ? new Date().setHours(0, 0, 0, 0) : Date.now() - days * 864e5).toISOString();
+  const missing = () => { $("vsum").innerHTML = '<p class="muted">The visits table is missing. Run firekirin-setup.sql in Supabase first, then refresh.</p>'; $("vcols").innerHTML = ""; $("vrec").innerHTML = ""; $("vnote").textContent = ""; };
+
+  // latest 100 activities
+  let q = sb.from("fk_visits").select("*").order("created_at", { ascending: false }).limit(100);
+  if (since) q = q.gte("created_at", since);
+  const { data: recent, error: e1 } = await q;
+  if (e1) return missing();
+
+  // exact totals, counted inside the database (no row limit, so lifetime numbers stay correct)
+  let stats = null, note = "";
+  const r2 = await sb.rpc("fk_visit_stats", { p_since: since });
+  if (!r2.error && r2.data) stats = r2.data;
+  else {
+    let rows = [];
+    for (let from = 0; from < 5000; from += 1000) {
+      let qq = sb.from("fk_visits").select("*").order("created_at", { ascending: false }).range(from, from + 999);
+      if (since) qq = qq.gte("created_at", since);
+      const { data, error } = await qq; if (error) return missing();
+      rows = rows.concat(data); if (data.length < 1000) break;
+    }
+    stats = statsFromRows(rows);
+    note = rows.length >= 5000 ? "Only the latest 5,000 records are counted. Run firekirin-setup.sql in Supabase to count every visit since the beginning." : "";
+  }
+  const first = stats.first ? new Date(stats.first).toLocaleDateString() : null;
+  $("vnote").textContent = note || (days < 0 ? (first ? "All time: counting since " + first : "All time: no visits recorded yet") : "");
+
+  const sum = [["Visits", stats.visits], ["Unique visitors", stats.unique], ["Game taps", stats.game_taps], ["Contact taps", stats.contact_taps]];
+  $("vsum").innerHTML = ""; sum.forEach(([l, n]) => { const d = document.createElement("div"); d.className = "vbox"; const b = document.createElement("b"); b.textContent = Number(n).toLocaleString(); const s = document.createElement("span"); s.textContent = l; d.append(b, s); $("vsum").appendChild(d); });
+  const ent = a => (a || []).map(x => [x.label, Number(x.n)]);
+  const cols = $("vcols"); cols.innerHTML = "";
+  cols.append(
+    listCard("Top games tapped", ent(stats.games)),
+    listCard("Contact buttons tapped", ent(stats.contacts)),
+    listCard("Where visitors came from", ent(stats.sources)),
+    listCard("Devices", ent(stats.devices)),
+    listCard("Time zones (approximate place)", ent(stats.zones)));
+
+  const rec = $("vrec"); rec.innerHTML = "";
+  if (!recent.length) { rec.innerHTML = '<p class="muted">No activity in this period yet.</p>'; return; }
+  const t = document.createElement("table"); t.className = "vt";
+  const head = document.createElement("tr"); ["Time", "Visitor", "What", "Detail", "From", "Device", "Time zone"].forEach(x => { const th = document.createElement("th"); th.textContent = x; head.appendChild(th); });
+  t.appendChild(head);
+  recent.forEach(r => {
+    const tr = document.createElement("tr");
+    [new Date(r.created_at).toLocaleString(), "V-" + r.visitor.slice(-4), EVL[r.event] || r.event, r.detail, r.source, r.device, r.tz].forEach(x => { const td = document.createElement("td"); td.textContent = x; tr.appendChild(td); });
+    t.appendChild(tr);
+  });
+  rec.appendChild(t);
+  const more = document.createElement("p"); more.className = "muted"; more.textContent = "Showing the latest 100 activities. The numbers above count everything in the period."; rec.appendChild(more);
+}
+$("vref").onclick = loadVis; $("vp").onchange = loadVis;
+
+/* ---------- contact links ---------- */
+const KEYS = ["name", "whatsapp", "facebook", "messenger", "instagram", "email", "tawk"];
+async function loadContact() {
+  const { data, error } = await sb.from("fk_settings").select("key,value"); if (error) return fail(error);
+  data.forEach(r => { const el = $("c-" + r.key); if (el) el.value = r.value; });
+}
+// accepts "id/widget", an embed link, or the whole pasted tawk.to script
+function cleanTawk(v) {
+  v = (v || "").trim(); if (!v) return "";
+  const m = v.match(/embed\.tawk\.to\/([a-z0-9]+)(?:\/([a-z0-9]+))?/i);
+  if (m) return m[1] + "/" + (m[2] || "default");
+  return /^[a-z0-9]{10,40}(\/[a-z0-9]+)?$/i.test(v) ? v : null;
+}
+async function saveSettings() {
+  const val = k => $("c-" + k).value.trim();
+  for (const k of ["facebook", "messenger", "instagram"]) if (val(k) && !/^https?:\/\//i.test(val(k))) return toast("The " + k + " link must start with https://", true);
+  if (val("email") && !/^\S+@\S+\.\S+$/.test(val("email"))) return toast("Please check the email address", true);
+  const tawk = cleanTawk(val("tawk")); if (tawk === null) return toast("That does not look like a tawk.to code", true);
+  $("c-tawk").value = tawk;
+  const rows = KEYS.map(k => ({ key: k, value: k === "whatsapp" ? val(k).replace(/\D/g, "") : k === "tawk" ? tawk : val(k) }));
+  const { error } = await sb.from("fk_settings").upsert(rows, { onConflict: "key" });
+  if (error) return fail(error); toast("Saved. The website shows it on the next page load.");
+}
+$("csave").onclick = saveSettings;
+
+if (!SUPABASE_URL || !SUPABASE_KEY) { $("lerr").textContent = "Paste your Supabase URL and anon key at the top of this file first."; }
+</script>
+</body>
+</html>
