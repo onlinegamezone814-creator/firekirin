@@ -165,13 +165,14 @@ table.vt{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-/* ===== FIREKIRIN Supabase project connection (publishable key is safe for browser use). ===== */
+/* ===== PASTE YOUR SUPABASE DETAILS (Project Settings > API). Use the public "anon" key only. ===== */
 const SUPABASE_URL = "https://vhzkmalypjvvfhqjllay.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Sk8clxcR8PbHDcDcXNPRWQ_9lFeJtAs";
 /* ================================================================================================= */
 
 const $ = id => document.getElementById(id);
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+$("em").value = "rizwanshaikhe24@gmail.com";
 
 function toast(m, err) {
   const t = document.createElement("div"); t.className = "toast" + (err ? " err" : ""); t.textContent = m;
@@ -210,8 +211,15 @@ async function login() {
 $("go").onclick = login;
 $("pw").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
 $("out").onclick = () => sb.auth.signOut();
-function show(on) { $("login").hidden = on; $("app").hidden = !on; if (on) { try { localStorage.setItem("fk_admin", "1"); } catch (e) {} loadGames(); loadOffers(); loadPay(); loadContact(); } }
-sb.auth.onAuthStateChange((_e, s) => show(!!s));
+async function show(on) {
+  if (on) {
+    const { data: allowed, error } = await sb.rpc("is_fk_admin");
+    if (error || allowed !== true) { await sb.auth.signOut(); $("lerr").textContent = "This account is not approved as a FireKirin admin. Run the FireKirin SQL setup and check the admin email."; on = false; }
+  }
+  $("login").hidden = on; $("app").hidden = !on;
+  if (on) { loadGames(); loadOffers(); loadPay(); loadContact(); }
+}
+sb.auth.onAuthStateChange((_e, s) => { if (s) setTimeout(() => show(true), 0); else show(false); });
 sb.auth.getSession().then(({ data }) => show(!!data.session));
 
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
@@ -302,7 +310,7 @@ async function savePhoto(file) {
   console.warn("Storage upload failed, saving inside the database instead", error);
   usedFallback = true; return blobToData(blob);
 }
-const storagePath = url => { const m = (url || "").match(/\/storage\/v1\/object\/public\/slides\/(.+)$/); return m ? decodeURIComponent(m[1]) : null; };
+const storagePath = url => { const m = (url || "").match(/\/storage\/v1\/object\/public\/fk\/(.+)$/); return m ? decodeURIComponent(m[1]) : null; };
 async function dropPhoto(url) { const p = storagePath(url); if (p) { try { await sb.storage.from(BUCKET).remove([p]); } catch (e) { console.warn(e); } } }
 
 async function loadOffers() {
@@ -505,7 +513,7 @@ async function saveSettings() {
 }
 $("csave").onclick = saveSettings;
 
-if (!SUPABASE_URL || !SUPABASE_KEY) { $("lerr").textContent = "Supabase connection details are missing."; }
+
 </script>
 </body>
 </html>
