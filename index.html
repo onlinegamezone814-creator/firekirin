@@ -280,6 +280,7 @@ nav .nm{color:#0084ff}
 
 <nav><div class="in" id="nav"></div></nav>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script type="module">
 /* ======================= EDIT YOUR SITE HERE ======================= */
 let SITE = {
@@ -370,12 +371,12 @@ async function loadAdminManagedContent() {
       db.from("fk_settings").select("key,value")
     ]);
 
-    if (!gr.error && Array.isArray(gr.data) && gr.data.length > 0) {
+    if (!gr.error && Array.isArray(gr.data)) {
       GAMES = gr.data.map(x => x.name).filter(Boolean);
       gr.data.forEach(x => { if (x.name && x.icon_url) GAME_ICONS[x.name] = x.icon_url; });
     } else console.warn("Could not load managed games; showing built-in list.", gr.error);
 
-    if (!sr.error && Array.isArray(sr.data) && sr.data.length > 0) {
+    if (!sr.error && Array.isArray(sr.data)) {
       OFFERS = sr.data.map(x => ({
         title: x.title || "",
         text: x.subtitle || "",
@@ -384,14 +385,14 @@ async function loadAdminManagedContent() {
       }));
     } else if (sr.error) console.warn("Could not load managed slider; showing built-in slides.", sr.error);
 
-    if (!pr.error && Array.isArray(pr.data) && pr.data.length > 0) {
+    if (!pr.error && Array.isArray(pr.data)) {
       PAY = pr.data.map(x => ({
         name: x.name || "",
         link: x.link || "",
         detail: x.detail || "",
         icon: x.icon_url || ""
       }));
-    } else if (pr.error) console.warn("Could not load managed payment methods; showing built-in list.", pr.error);
+    } else console.warn("Could not load managed payment methods; showing built-in list.", pr.error);
 
     if (!cr.error && Array.isArray(cr.data)) {
       const settings = Object.fromEntries(cr.data.map(x => [x.key, x.value || ""]));
