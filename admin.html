@@ -156,7 +156,7 @@ table.vt{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
       <div class="card">
         <h3>Live chat (tawk.to)</h3>
         <p class="hint">Paste the code, the link, or the whole script from tawk.to (Administration, Chat Widget). It is cleaned up for you. Leave empty to hide the Live chat button.</p>
-        <label>tawk.to code</label><input id="c-tawk" type="text" placeholder="6b2ba880ecac7976e2a82255/default">
+        <label>tawk.to code</label><input id="c-tawk" type="text" placeholder="6b337fb1be9a44444463bd39/default">
         <p style="margin:16px 0 0"><button class="btn" id="csave">Save contact links</button></p>
       </div>
     </section>
@@ -493,6 +493,7 @@ const KEYS = ["name", "whatsapp", "facebook", "messenger", "instagram", "email",
 async function loadContact() {
   const { data, error } = await sb.from("fk_settings").select("key,value"); if (error) return fail(error);
   data.forEach(r => { const el = $("c-" + r.key); if (el) el.value = r.value; });
+  if (!$("c-tawk").value || $("c-tawk").value.includes("6b2ba880ecac7976e2a82255")) $("c-tawk").value = "6b337fb1be9a44444463bd39/default";
 }
 // accepts "id/widget", an embed link, or the whole pasted tawk.to script
 function cleanTawk(v) {
